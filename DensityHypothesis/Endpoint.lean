@@ -3,6 +3,7 @@ module
 public import DensityHypothesis.Weighted
 import TauCeti.Analysis.Complex.GrowthOrder.Zero.Summability
 import TauCeti.NumberTheory.DirichletCharacter.LFunction.Completed.Basic
+import TauCeti.NumberTheory.LSeries.CompletedRiemannZeta
 import TauCeti.NumberTheory.LFunctions.Zeros.Completion.RiemannZeta.Growth
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Linarith
@@ -25,7 +26,7 @@ private theorem completion_order_eq {s : ℂ} (hpos : 0 < s.re) (hlt : s.re < 1)
   have he : zetaEntireCompletion =ᶠ[𝓝 s] (fun z : ℂ ↦ z * (z - 1)) * completedRiemannZeta := by
     filter_upwards [eventually_ne_nhds hs0, eventually_ne_nhds hs1] with z hz0 hz1
     exact zetaEntireCompletion_eq_mul hz0 hz1
-  rw [analyticOrderAt_congr he, analyticOrderAt_mul hc (analyticAt_completedRiemannZeta hs0 hs1),
+  rw [analyticOrderAt_congr he, analyticOrderAt_mul hc (TauCeti.analyticAt_completedRiemannZeta hs0 hs1),
     hc.analyticOrderAt_eq_zero.mpr hc0, zero_add,
     ← DirichletCharacter.completedLFunction_modOne_eq (χ := (1 : DirichletCharacter ℂ 1)),
     (1 : DirichletCharacter ℂ 1).analyticOrderAt_completedLFunction hpos (.inl hs1),
