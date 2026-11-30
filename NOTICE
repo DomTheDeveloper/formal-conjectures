@@ -1,0 +1,14 @@
+The uniform density hypothesis for zeros of the Riemann zeta function
+
+The count definitions and zero-count lemmas are taken from Google DeepMind's
+Formal Conjectures at f606af160664c5a10952e9a957b100a1cd45bbeb.
+Copyright 2026 The Formal Conjectures Authors. Licensed under Apache-2.0.
+The Challenge extracts their definitions and theorem for comparison.
+
+The endpoint comparison in completion_order_eq adapts the positive-half-plane
+argument of the Tau Ceti contributors in
+TauCeti/NumberTheory/LFunctions/Zeros/Completion/RiemannZeta/Basic.lean at
+0071c048cd6621236031af28b81d32d9eb7b8746, licensed under Apache-2.0.
+It is specialized to the open critical strip and included for the earlier
+Tau Ceti revision pinned by the RH dependency. Other Tau Ceti results and the
+community RH theorem are imported from their pinned repositories.

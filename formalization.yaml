@@ -1,0 +1,69 @@
+version: "v0.4"
+project:
+  name: "The uniform density hypothesis for zeros of the Riemann zeta function"
+  description: >-
+    For every positive ε a single constant C bounds the multiplicity-weighted number of zeta
+    zeros with σ ≤ Re ρ ≤ 1 and 0 < Im ρ ≤ T by C T^(2(1−σ)+ε), for all 1/2 ≤ σ ≤ 1 and T ≥ 2.
+    A summable reciprocal-power weight bounds the count at σ = 1/2. The community Lean proof
+    of the Riemann hypothesis shows that the count vanishes for σ > 1/2. The declaration
+    specializes these two results to the exact Formal Conjectures zero count.
+  authors: ["DomTheDeveloper"]
+  responsible_maintainers: ["DomTheDeveloper"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11M26"]
+sources:
+  - title: "The density hypothesis for zeros of the Riemann zeta function, Formal Conjectures"
+    id: "https://github.com/google-deepmind/formal-conjectures/blob/f606af160664c5a10952e9a957b100a1cd45bbeb/FormalConjectures/Wikipedia/DensityHypothesis.lean"
+    authors: ["The Formal Conjectures Authors"]
+    relationship: "formalizes"
+    note: "Source of the exact rectangle, multiplicity convention and closed-strip uniform bound."
+    license: "Apache-2.0"
+  - title: "Density of zeta zeros from a weighted sum"
+    authors: ["DomTheDeveloper"]
+    id: "https://github.com/DomTheDeveloper/math/tree/15ab5ef9aa579c89d879dc59ab2a8c2a8979b9e9/proofs/zeta-density-weighted"
+    relationship: "adapts"
+    note: "Preceding edition of this proof using Salvatore Mercuri's weighted sum. This edition supplies the weighted sum and the RH theorem from module-compatible libraries."
+  - title: "The Theory of the Riemann Zeta-Function, second edition, revised by D. R. Heath-Brown"
+    authors: ["E. C. Titchmarsh"]
+    type: "book"
+    relationship: "background"
+    note: "Classical reference for zero counting and density estimates. The RH consequence is classical."
+  - title: "Note on the Riemann Hypothesis"
+    authors: ["Levent Alpöge"]
+    id: "https://alpo.ge/remark.pdf"
+    relationship: "background"
+    note: "Mathematical source of the imported RH proof."
+related_formalizations:
+  - id: "https://github.com/senamakel/density-rh/tree/91ffb87856da458ef93fcc139af0d1d389a82af2"
+    relationship: "independent"
+    note: "Steven Enamakel previously formalized the same uniform theorem using a global T log T estimate."
+  - id: "https://github.com/leanprover-community/riemann-hypothesis/tree/cebbd89278ddbc159aa0b878fbd4061705b62c22"
+    relationship: "builds-on"
+    note: "Supplies the proved declaration riemannHypothesis. Includes the work of Levent Alpöge, Luke Sernau, the Anthropic collaborators and community contributors."
+  - id: "https://github.com/TauCetiProject/TauCeti/tree/2a9233e5be32675476ae438bef6f6dd4ba93eb64"
+    relationship: "builds-on"
+    note: "Supplies order-one growth of the entire completion and summability of its weighted multiplicities."
+  - id: "https://github.com/TauCetiProject/TauCeti/blob/0071c048cd6621236031af28b81d32d9eb7b8746/TauCeti/NumberTheory/LFunctions/Zeros/Completion/RiemannZeta/Basic.lean"
+    relationship: "adapts"
+    note: "The positive-half-plane multiplicity argument is specialized here to the open critical strip."
+  - id: "https://github.com/smmercuri/zeta/blob/4704234df2d97563936adcaf0b89e2f8955389f9/Zeta/Hadamard/ZeroSummability.lean"
+    relationship: "other"
+    note: "Salvatore Mercuri's summability theorem supplied the analytic input to the first weighted proof."
+status:
+  scope: "One uniform upper-half-strip estimate, including σ = 1/2 and T = 2. C may depend on ε. The proof imports RH and the finite order of the entire completion."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      framework: "OpenAI Codex"
+      tool_setup: "Source search, Lean port, statement comparison and Palomar package preparation."
+  notes: "The earlier weighted proof credits Codex assistance with cleanup and verification. Upstream RH and Tau Ceti sources carry their own automation provenance."
+fidelity:
+  divergences: "The two counting definitions and the final signature agree with the cited Formal Conjectures source. The constant is existential and may depend only on ε."
+review:
+  status: "agent-reviewed"
+  notes: "The original edition received public review on Formal Conjectures PR 8456 and passed its Lean axiom audit. This port changes the imported analytic and RH implementations. No separate human review of this port is claimed."

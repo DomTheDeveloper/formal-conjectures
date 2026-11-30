@@ -1,0 +1,14 @@
+{
+  "challenge_module": "DensityRegistry.Challenge",
+  "solution_module": "DensityRegistry.Solution",
+  "theorem_names": [
+    "DensityHypothesis.density_hypothesis_zeta_zeros"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}

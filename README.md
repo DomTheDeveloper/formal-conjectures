@@ -1,151 +1,22 @@
-# Formal Conjectures
+# The uniform density hypothesis for zeros of the Riemann zeta function
 
-[![.github/workflows/push_master.yml](https://github.com/google-deepmind/formal-conjectures/actions/workflows/build-and-docs.yml/badge.svg)](https://github.com/google-deepmind/formal-conjectures/actions/workflows/build-and-docs.yml)
-[![arXiv](https://img.shields.io/badge/arXiv-2605.13171-b31b1b.svg)](https://arxiv.org/abs/2605.13171)
-[![Gitpod Ready-to-Code](https://img.shields.io/badge/Gitpod-ready--to--code-blue?logo=gitpod)](https://gitpod.io/#https://github.com/google-deepmind/formal-conjectures)
-[![project chat](https://img.shields.io/badge/zulip-join_chat-brightgreen.svg)](https://leanprover.zulipchat.com/#narrow/channel/524981-Formal-conjectures)
+Let N(σ,T) be the sum of the analytic multiplicities of the zeros ρ of ζ with σ ≤ Re ρ ≤ 1 and 0 < Im ρ ≤ T. For every ε > 0 there is a single C > 0 such that
 
-A collection of formalised statements of conjectures in
-[Lean](https://leanprover.github.io/lean4/doc/whatIsLean.html), using
-[mathlib](https://github.com/leanprover-community/mathlib4).
+$$N(\sigma,T)\le C\,T^{2(1-\sigma)+\varepsilon}\qquad(1/2\le\sigma\le1,\ T\ge2).$$
 
-Explore the docs: [Formal Conjectures Documentation](https://google-deepmind.github.io/formal-conjectures/)
+The Lean declaration has no hypotheses beyond the displayed numerical restrictions. It imports the community formalization of Levent Alpöge’s Riemann hypothesis theorem. The density estimate is a classical consequence of RH. Steven Enamakel previously formalized the same estimate using an upper bound of order T log T.
 
-Join our [channel on the leanprover Zulip](https://leanprover.zulipchat.com/#narrow/channel/524981-Formal-conjectures)
+At σ = 1/2, put p = 1 + ε and let m(ρ) be the order of vanishing of the entire completion 2ξ at ρ. Its order-one growth gives a finite sum Sₚ = ∑ m(ρ)‖ρ‖⁻ᵖ over its nonzero zeros. Inside the counting rectangle ζ and 2ξ have the same zero multiplicities and each zero has 0 < ‖ρ‖ ≤ 2T. The contribution m(ρ) is bounded by (2T)ᵖ m(ρ)‖ρ‖⁻ᵖ. Summing over the rectangle gives N(1/2,T) ≤ (2T)ᵖ Sₚ. For σ > 1/2, RH makes the count zero. Thus C = 1 + 2ᵖ Sₚ works on the entire closed interval. The value of the constant is existential in the theorem.
 
-## Goals
+`DensityRegistry/Challenge.lean` states the result using Mathlib and exposes both counting definitions. `DensityRegistry/Solution.lean` proves the identical declaration. Each is built independently. The only admitted declaration is the statement template in the Challenge.
 
-While there is a growing corpus of formalised theorems including proofs, there
-is a lack of open conjectures where only the statement has been formalised. This
-would be useful for a few reasons. It could
+## Provenance
 
-*   Become a great benchmark for automated theorem provers and automated
-    formalisation tools.
-*   Help clarify the precise meaning of conjectures through formalisation.
-*   Encourage the expansion of `mathlib` by highlighting needed definitions.
+- [Formal Conjectures statement](https://github.com/google-deepmind/formal-conjectures/blob/f606af160664c5a10952e9a957b100a1cd45bbeb/FormalConjectures/Wikipedia/DensityHypothesis.lean) and [multiplicity convention](https://github.com/google-deepmind/formal-conjectures/blob/f606af160664c5a10952e9a957b100a1cd45bbeb/FormalConjecturesForMathlib/NumberTheory/RiemannZetaZeros.lean).
+- [Earlier independent Lean proof by Steven Enamakel](https://github.com/senamakel/density-rh/blob/91ffb87856da458ef93fcc139af0d1d389a82af2/Unconditional/DensityUnconditional.lean).
+- [Original weighted proof by @domthedeveloper](https://github.com/DomTheDeveloper/math/tree/15ab5ef9aa579c89d879dc59ab2a8c2a8979b9e9/proofs/zeta-density-weighted). It uses [Salvatore Mercuri’s summability theorem](https://github.com/smmercuri/zeta/blob/4704234df2d97563936adcaf0b89e2f8955389f9/Zeta/Hadamard/ZeroSummability.lean). This edition retains the weighted argument and obtains summability from [Tau Ceti’s finite-order theorem](https://github.com/TauCetiProject/TauCeti/blob/2a9233e5be32675476ae438bef6f6dd4ba93eb64/TauCeti/Analysis/Complex/GrowthOrder/Zero/Summability.lean).
+- [Community RH proof](https://github.com/leanprover-community/riemann-hypothesis/blob/cebbd89278ddbc159aa0b878fbd4061705b62c22/src/Main.lean). The proof and its contributors are credited in that project.
 
-It is our hope that this initiative will form the seed of a much richer dataset of
-formalised conjectures.
+## Reproduction
 
-### Note on Formalisation Accuracy
-
-Formalizing mathematical statements without proofs is inherently challenging.
-Subtle inaccuracies can arise where the formal statement might not perfectly
-capture the nuances of the original conjecture. To mitigate this issue, we will
-rely on careful human review of contributions, and plan to periodically leverage
-AlphaProof to help identify potential misformalisations.
-
-## Contributing
-
-Contributions are most welcome — consider adding (or even just opening an issue
-describing) your favourite conjecture. See [CONTRIBUTING.md](./CONTRIBUTING.md)
-for the full contribution guide, including ways to contribute, the
-step-by-step process, file structure conventions, attribute usage, and style
-guidelines.
-
-## Usage, Structure & Features
-
-This is a Lean 4 project managed with `lake` and a dependency `mathlib`. You
-first need to
-[install elan, lake, lean and if you want vscode](https://leanprover-community.github.io/get_started.html)
-and then run
-
-```bash
-lake exe cache get
-lake build
-```
-
-### Directory structure
-
-The directory structure is organised by the type of sources of the conjectures.
-There are two special directories:
-
--   `FormalConjecturesUtil` contains utilities like the
-    [`category` attribute](./FormalConjecturesUtil/Attributes/Basic.lean), the
-    [`question` attribute](./FormalConjecturesUtil/Attributes/Basic.lean) and some
-    linters.
--   `FormalConjecturesForMathlib` contains code potentially suitable to be upstreamed to
-    [mathlib](https://github.com/leanprover-community/mathlib4). Here we follow
-    mathlib's directory structure.
-
-For details on the `@[category]`, `@[formal_proof]`, `@[AMS]`, `@[question]` attributes
-that statements in this repository use, see
-[CONTRIBUTING.md](./CONTRIBUTING.md).
-
-## Versioning
-
-This repo will track the monthly tagged releases of mathlib (which correspond to
-Lean releases), rather than tracking mathlib master.
-
-To minimize friction when adding problem statements that need definitions that
-are not yet in mathlib, such definitions can be added to the `FormalConjecturesForMathlib`
-directory. This ensures that the addition of these problems to
-formal-conjectures is not locked to the mathlib release cadence.
-
-When `lean-toolchain` is updated on `main`, a GitHub Actions workflow
-automatically adds a git tag of the form `v4.{X}.{Y}`, following mathlib's
-tagging convention.
-
-Stable benchmark snapshots are tagged using the format
-`bench-v{N}-lean4.{X}.{Y}`, where:
-
--   **`v{N}` (Benchmark version):** Identifies the set of problems included in
-    the benchmark. The benchmark version is bumped whenever problems are added,
-    removed, or when misformalizations are corrected.
--   **`lean4.{X}.{Y}` (Lean version):** Identifies the Lean 4 toolchain
-    version used for that snapshot.
-
-Tags are immutable: fixes to misformalizations are never patched into an existing
-benchmark version but instead go into `v{N+1}`.
-
-## Citing formal-conjectures
-If your work has used formal-conjectures, please consider citing it via
-```
-@misc{FormalConjectures,
-  author       = {{The Formal Conjectures Authors}},
-  title        = {{T}he {F}ormal {C}onjectures {R}epository},
-  year         = {2025},
-  url          = {https://github.com/google-deepmind/formal-conjectures},
-}
-
-@article{FormalConjecturesPaper,
-  authors = {Firsching, Moritz and Lezeau, Paul and Mercuri, Salvatore
-    and Horv{\'a}th, Mikl{\'o}s Z and Dillies, Ya{\"e}l and S{\"o}nne, Calle and Wieser, Eric and
-    Zhang, Fred and Hubert, Thomas and Ag{\"u}era y Arcas, Blaise and Kohli, Pushmeet},
-  title = {{F}ormal {C}onjectures: {A}n {O}pen and {E}volving {B}enchmark for {V}erified {D}iscovery in {M}athematics},
-  year = {2026},
-  url = {https://arxiv.org/abs/2605.13171v1},
-}
-```
-
-## Licensing
-
-Copyright 2025 The Formal Conjectures Authors. All software is licensed under the Apache License,
-Version 2.0 (Apache 2.0); you may not use this file except in compliance with
-the Apache 2.0 license. You may obtain a copy of the Apache 2.0 license at:
-https://www.apache.org/licenses/LICENSE-2.0
-
-All other materials are licensed under the Creative Commons Attribution 4.0
-International License (CC-BY). You may obtain a copy of the CC-BY license at:
-https://creativecommons.org/licenses/by/4.0/legalcode.
-
-The content may be based on third party sources and may in some cases include
-third party content. The original source for each conjecture is indicated by a
-URL within the source file. Third party content may be subject to different
-licensing requirements. In particular:
-
--   Material from Wikipedia articles, MathOverflow and the OEIS is released under the
-    Creative Commons Attribution-Share-Alike License 4.0.
--   Material from bbchallenge.org is used under the Creative Commons Attribution
-    4.0 International License.
--   Material from the Equational Theories Project is used under Apache-2.0.
--   Material from arXiv is used under the licence applicable to the relevant
-    paper, as indicated at the URL within the source file.
-
-Unless required by applicable law or agreed to in writing, all software and
-materials distributed here under the Apache 2.0 or CC-BY license are distributed
-on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
-express or implied. See the licenses for the specific language governing
-permissions and limitations under those licenses.
-
-This is not an official Google product.
+Use the Lean release in `lean-toolchain` and the revisions in `lake-manifest.json`. Run `lake exe mathlib/cache get` and `lake build +DensityRegistry.Challenge +DensityRegistry.Solution`. The pinned Palomar workflow runs the independent comparison from `comparator.json`.
