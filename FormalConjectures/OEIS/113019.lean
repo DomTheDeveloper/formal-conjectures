@@ -23,6 +23,10 @@ public import FormalConjecturesUtil
 
 *References:*
 - [A113019](https://oeis.org/A113019)
+- [D. A. Dabish, *The cycles of two digital-root power maps*][orbits] proves that every orbit
+  reaches a fixed point or the two-cycle tested below.
+
+[orbits]: https://github.com/DomTheDeveloper/math/blob/e5e2362ca2f960e80eb926e9a04243a974c2f0de/problems/proofs/short/digital-root-orbits.pdf
 -/
 
 @[expose] public section
@@ -59,6 +63,11 @@ theorem a_3 : a 3 = 1 := by decide
 
 @[category test, AMS 11]
 theorem a_4 : a 4 = 1 := by decide
+
+/-- The eight-digit number with digital root nine and its nine-digit image form a two-cycle. -/
+@[category test, AMS 11]
+theorem two_cycle : a 43046721 = 134217728 ∧ a 134217728 = 43046721 := by
+  constructor <;> simp [a]
 
 /--
 $n=1$ and $32$ are fixed points. Are there any others?
