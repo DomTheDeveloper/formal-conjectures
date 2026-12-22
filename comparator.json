@@ -1,0 +1,13 @@
+{
+  "challenge_module": "KageyRegistry.Challenge",
+  "solution_module": "KageyRegistry.Solution",
+  "theorem_names": [
+    "KageyProblems13.density_formula"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
